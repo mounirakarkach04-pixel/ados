@@ -1,0 +1,15 @@
+
+.piga-study-controls{margin-block:1.05rem .45rem;display:grid;gap:.45rem}
+.piga-study-controls [role=group]{display:flex;flex-wrap:wrap;align-items:center;gap:.38rem}
+.piga-study-controls strong{min-inline-size:6.5rem;color:#20465f;font-size:.81rem}
+.piga-study-controls button{min-block-size:44px;background:#f8fcff;color:#203e56;border:1px solid #b1c6d9;border-radius:9px;padding:.43rem .62rem}
+.piga-study-controls button[aria-pressed=true]{color:white;background:#19435e;border-color:#19435e}
+.piga-study-controls button:focus-visible{outline:2px solid #124879;outline-offset:3px}
+.piga-study-status{font-size:.84rem;color:#2d4d62;font-weight:650;margin-block:.6rem;min-block-size:1.3rem}
+.mesh-stage{border:1px solid #b9cddd;box-shadow:0 12px 26px #162b4620}
+.piga-study-hint a{font-weight:650;text-underline-offset:.2em}
+@media(max-width:480px){.piga-study-controls strong{flex-basis:100%}.piga-study-controls button{flex-grow:1}}
+
+#studio .metrics>div{display:grid;grid-template-columns:minmax(5.5rem,1fr) minmax(0,1.8fr);gap:.6rem;align-items:start}
+#studio .metrics dt,#studio .metrics dd{min-inline-size:0;overflow-wrap:anywhere;word-break:normal}
+#studio .metrics dd{margin-inline-start:0}

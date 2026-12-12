@@ -6,12 +6,12 @@ import os from 'node:os';
 import {spawnSync} from 'node:child_process';
 const root='piga-ortho-3d/',read=f=>fs.readFileSync(root+f,'utf8');
 const files=['device-resilience.js','resilience-status.js','dental-anatomy.js','device-store.js','device-worker.js',
- 'device-hub.html','studio.html','app.js','app-study-v1.js','dental-study-v1.js','dental-study-v1.bin.gz','navigation.js','sw.js'];
+ 'device-hub.html','studio.html','app.js','app-study-v2.js','dental-study-v1.js','dental-study-v1.bin.gz','navigation.js','sw.js'];
 for(const f of files)assert(fs.existsSync(root+f),'missing local-first asset '+f);
 for(const f of ['device-resilience.js','resilience-status.js','dental-anatomy.js','device-store.js','device-worker.js','app.js'])
  new vm.Script(read(f),{filename:f});
 const store=read('device-store.js'),worker=read('device-worker.js'),nav=read('navigation.js'),sw=read('sw.js'),
-resilience=read('device-resilience.js'),app=read('app-study-v1.js'),studio=read('studio.html');
+resilience=read('device-resilience.js'),app=read('app-study-v2.js'),studio=read('studio.html');
 for(const k of ['DATA_INTEGRITY_AUDIT','IMPROVEMENT_BACKLOG'])assert(store.includes(k)&&worker.includes(k),'worker kind missing '+k);
 assert(!/\bfetch\s*\(/.test(resilience),'automatic device runner must never require Supabase or make any cloud requests');
 assert(!/\bfetch\s*\(/.test(worker),'local worker must not perform online actions');
@@ -25,7 +25,7 @@ assert(app.includes('window.PigaDentalStudy.build(arch)'),'Licensed dental study
 assert(app.includes("material:tr.material||'scan'"),'Dental materials not included in rendering');
 assert(!app.includes("DEMO_WUERFEL.stl"),'Old cubic dental demo remains');
 assert(read('device-hub.html').includes('id="resilienceStatus"'),'Device dashboard must expose truthful local status');
-for(const file of ['device-resilience.js','resilience-status.js','dental-anatomy.js','dental-study-v1.js','dental-study-v1.bin.gz','app-study-v1.js'])assert(sw.includes("'./"+file+"'"),'missing offline file '+file);
+for(const file of ['device-resilience.js','resilience-status.js','dental-anatomy.js','dental-study-v1.js','dental-study-v1.bin.gz','app-study-v2.js'])assert(sw.includes("'./"+file+"'"),'missing offline file '+file);
 const client={};
 vm.runInNewContext(read('dental-anatomy.js'),{window:client,Math,Infinity});
 const jaw=client.PigaDentalAnatomy.build();
